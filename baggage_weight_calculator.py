@@ -1,21 +1,27 @@
 """Check whether luggage is within the 90 kg weight limit."""
 
+import math
+
 MAXIMUM_LUGGAGE_WEIGHT_KG = 90
 
 
 def get_positive_weight():
-    """Ask for a luggage weight until a positive number is entered."""
+    """Ask for a finite, positive luggage weight in kilograms."""
     while True:
         user_input = input("Enter the luggage weight in kilograms: ").strip()
 
         try:
             luggage_weight_kg = float(user_input)
         except ValueError:
-            print("Please enter a valid number.")
+            print("Invalid input. Please enter a number, such as 12 or 12.5.")
+            continue
+
+        if not math.isfinite(luggage_weight_kg):
+            print("Invalid weight. Please enter a finite number of kilograms.")
             continue
 
         if luggage_weight_kg <= 0:
-            print("The luggage weight must be greater than 0 kg.")
+            print("Invalid weight. The luggage weight must be greater than 0 kg.")
             continue
 
         return luggage_weight_kg
